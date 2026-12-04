@@ -15,3 +15,7 @@ GravySDK/src/main/java/com/gr4vy/android_sdk/web/
 GravySDK/src/main/java/com/gr4vy/android_sdk/Gr4vyActivity.kt
 GravySDK/src/main/java/com/gr4vy/android_sdk/Secure3DActivity.kt
 GravySDK/src/main/java/com/gr4vy/android_sdk/google_pay/
+GravySDK/src/main/java/com/gr4vy/android_sdk/Gr4vySDK.kt
+GravySDK/src/main/java/com/gr4vy/android_sdk/models/Config.kt
+GravySDK/src/main/java/com/gr4vy/android_sdk/models/Messages.kt
+GravySDK/src/main/java/com/gr4vy/android_sdk/models/Parameters.kt
