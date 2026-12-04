@@ -19,8 +19,10 @@ fi
 
 cd "$(dirname "$0")"
 echo "$NEW_VERSION" > VERSION
-sed -i '' -E "s/(img.shields.io\/badge\/Version-)[^-]+(-yellowgreen)/\1$NEW_VERSION\2/" README.md
-sed -i '' -E "s/(com\.gr4vy:gr4vy-android:)[^']+/\1$NEW_VERSION/; s/(com\.github\.gr4vy:gr4vy-android:v)[^']+/\1$NEW_VERSION/" README.md
+# shields.io reads "-" as a separator, so a prerelease badge needs "--".
+BADGE=${NEW_VERSION//-/--}
+perl -pi -e "s/(img\.shields\.io\/badge\/Version-).*?(-yellowgreen)/\${1}$BADGE\${2}/" README.md
+perl -pi -e "s/(com\.gr4vy:gr4vy-android:)[^']+/\${1}$NEW_VERSION/; s/(com\.github\.gr4vy:gr4vy-android:v)[^']+/\${1}$NEW_VERSION/" README.md
 
 echo "Version set to $NEW_VERSION in VERSION and README.md."
 echo "Next: merge it in a PR, then approve the Release run that starts once CI passes on main."
