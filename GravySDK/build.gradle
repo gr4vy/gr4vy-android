@@ -4,7 +4,10 @@ plugins {
     id 'kotlin-parcelize'
     id 'kotlinx-serialization'
     id 'maven-publish'
+    id 'signing'
 }
+
+def sdkVersion = rootProject.file('VERSION').text.trim()
 
 android {
     compileSdk 34
@@ -31,6 +34,13 @@ android {
         jvmTarget = '1.8'
     }
     namespace 'com.gr4vy.gr4vy_android'
+
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+            withJavadocJar()
+        }
+    }
 }
 
 dependencies {
@@ -57,9 +67,51 @@ afterEvaluate {
                 from components.release
 
                 groupId = 'com.gr4vy'
-                artifactId = 'android-sdk'
-                version = '2.2.0'
+                artifactId = 'gr4vy-android'
+                version = sdkVersion
+
+                pom {
+                    name = 'Gr4vy Android SDK'
+                    description = 'Gr4vy Embed for Android apps'
+                    url = 'https://github.com/gr4vy/gr4vy-android'
+                    licenses {
+                        license {
+                            name = 'MIT'
+                            url = 'https://opensource.org/licenses/MIT'
+                            distribution = 'repo'
+                        }
+                    }
+                    developers {
+                        developer {
+                            id = 'gr4vy'
+                            name = 'Gr4vy'
+                            email = 'support@gr4vy.com'
+                        }
+                    }
+                    scm {
+                        url = 'https://github.com/gr4vy/gr4vy-android'
+                        connection = 'scm:git:git://github.com/gr4vy/gr4vy-android.git'
+                        developerConnection = 'scm:git:ssh://github.com/gr4vy/gr4vy-android.git'
+                    }
+                }
             }
+        }
+        // scripts/central-bundle.sh zips this folder for Maven Central.
+        repositories {
+            maven {
+                name = 'staging'
+                url = layout.buildDirectory.dir('staging-deploy')
+            }
+        }
+    }
+
+    // Only the release workflow and CI's bundle check have a key. JitPack
+    // and local builds publish unsigned, as before.
+    def signingKey = findProperty('signingInMemoryKey')
+    if (signingKey) {
+        signing {
+            useInMemoryPgpKeys(signingKey, findProperty('signingInMemoryKeyPassword'))
+            sign publishing.publications.release
         }
     }
 }

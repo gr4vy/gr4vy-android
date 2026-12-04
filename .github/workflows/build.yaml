@@ -40,6 +40,16 @@ jobs:
       - name: Test
         run: ./gradlew GravySDK:test
 
+      # Builds and signs the Maven Central bundle with a throwaway key, so a
+      # broken publication fails here and not in a release.
+      - name: Check the Maven Central bundle
+        run: |
+          gpg --batch --passphrase ci --quick-gen-key "CI bundle check <ci@invalid>" rsa3072 sign never
+          ORG_GRADLE_PROJECT_signingInMemoryKey=$(gpg --batch --pinentry-mode loopback --passphrase ci --armor --export-secret-keys)
+          export ORG_GRADLE_PROJECT_signingInMemoryKey
+          export ORG_GRADLE_PROJECT_signingInMemoryKeyPassword=ci
+          scripts/central-bundle.sh
+
   ci-complete:
     needs: [build]
     if: always()
