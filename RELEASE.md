@@ -22,7 +22,11 @@ same tag, so `com.github.gr4vy:gr4vy-android:v<version>` keeps working.
    waits until it is published, then the gr4vy-sdk-release App tags the commit
    and publishes the GitHub release. The result goes to #sdk-updates.
 
-A merge that doesn't change `VERSION` doesn't release. To retry a failed
-release, run the `Release` workflow on `main` from the Actions tab.
+A merge that doesn't change `VERSION` doesn't release.
+
+If a release fails, open its run and click **Re-run failed jobs**. The upload
+is skipped when the version is already on Maven Central, so a re-run finishes
+the tag and the GitHub release. If the release failed before the upload, you
+can also run the `Release` workflow on `main` from the Actions tab.
 
 Only the gr4vy-sdk-release App can create tags. A tag ruleset enforces this.
