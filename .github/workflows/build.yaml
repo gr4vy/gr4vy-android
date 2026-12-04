@@ -29,3 +29,17 @@ jobs:
 
       - name: Test
         run: ./gradlew GravySDK:test
+
+  ci-complete:
+    needs: [build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify all jobs passed
+        env:
+          BUILD: ${{ needs.build.result }}
+        run: |
+          if [ "$BUILD" != "success" ]; then
+            echo "build: $BUILD"
+            exit 1
+          fi
