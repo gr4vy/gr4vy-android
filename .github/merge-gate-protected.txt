@@ -1,0 +1,17 @@
+# Dependencies and build: what merchants' apps pull in
+build.gradle
+settings.gradle
+gradle.properties
+gradle/
+gradlew
+gradlew.bat
+jitpack.yml
+GravySDK/build.gradle
+GravySDK/consumer-rules.pro
+GravySDK/proguard-rules.pro
+GravySDK/src/main/AndroidManifest.xml
+# Where the embed page loads from, where the token goes, and what the page may call
+GravySDK/src/main/java/com/gr4vy/android_sdk/web/
+GravySDK/src/main/java/com/gr4vy/android_sdk/Gr4vyActivity.kt
+GravySDK/src/main/java/com/gr4vy/android_sdk/Secure3DActivity.kt
+GravySDK/src/main/java/com/gr4vy/android_sdk/google_pay/
