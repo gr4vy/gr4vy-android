@@ -3,7 +3,7 @@
 ![Build Status](https://github.com/gr4vy/gr4vy-android/actions/workflows/build.yaml/badge.svg?branch=main)
 
 ![Platforms](https://img.shields.io/badge/Platforms-Android-yellowgreen?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-2.2.0-yellowgreen?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-2.2.1-yellowgreen?style=for-the-badge)
 
 Quickly embed Gr4vy in your Android app to store card details, authorize payments, and capture a transaction.
 
@@ -22,11 +22,23 @@ gr4vy_android doesn't contain any external dependencies.
 ```gradle
 repositories {
   mavenCentral()
+}
+
+dependencies {
+  implementation 'com.gr4vy:gr4vy-android:2.2.1'
+}
+```
+
+The SDK is also on JitPack. Every release stays available there:
+
+```gradle
+repositories {
+  mavenCentral()
   maven { url "https://jitpack.io" }
 }
 
 dependencies {
-  implementation 'com.github.gr4vy:gr4vy-android:v2.0.0'
+  implementation 'com.github.gr4vy:gr4vy-android:v2.2.1'
 }
 ```
 
