@@ -10,6 +10,9 @@ GravySDK/build.gradle
 GravySDK/consumer-rules.pro
 GravySDK/proguard-rules.pro
 GravySDK/src/main/AndroidManifest.xml
+# Gradle runs these on every build, the release job's included
+app/build.gradle
+buildSrc/
 # Where the embed page loads from, where the token goes, and what the page may call
 GravySDK/src/main/java/com/gr4vy/android_sdk/web/
 GravySDK/src/main/java/com/gr4vy/android_sdk/Gr4vyActivity.kt
