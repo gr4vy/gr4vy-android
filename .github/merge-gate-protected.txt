@@ -10,6 +10,8 @@ GravySDK/build.gradle
 GravySDK/consumer-rules.pro
 GravySDK/proguard-rules.pro
 GravySDK/src/main/AndroidManifest.xml
+# The release build merges these over src/main: a manifest, assets or resources here ship in the AAR
+GravySDK/src/release/
 # Gradle runs or reads these on every build, the release job's included
 app/build.gradle
 buildSrc/
