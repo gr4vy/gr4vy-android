@@ -10,6 +10,12 @@ GravySDK/build.gradle
 GravySDK/consumer-rules.pro
 GravySDK/proguard-rules.pro
 GravySDK/src/main/AndroidManifest.xml
+# The release build merges these over src/main: a manifest, assets or resources here ship in the AAR
+GravySDK/src/release/
+# Gradle runs or reads these on every build, the release job's included
+app/build.gradle
+buildSrc/
+local.properties
 # Where the embed page loads from, where the token goes, and what the page may call
 GravySDK/src/main/java/com/gr4vy/android_sdk/web/
 GravySDK/src/main/java/com/gr4vy/android_sdk/Gr4vyActivity.kt
