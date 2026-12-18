@@ -15,8 +15,8 @@ same tag, so `com.github.gr4vy:gr4vy-android:v<version>` keeps working.
    a `2.2.2` section in `CHANGELOG.md`.
 
    Then write the 2.2.2 entries in `CHANGELOG.md`, under `Breaking changes`,
-   `Added`, `Changed` or `Fixed`. The release stops without them, and they
-   become the release notes.
+   `Added`, `Changed` or `Fixed`. CI fails the PR without them,
+   and they become the release notes.
 
 2. Open a pull request and merge it when CI passes.
 
