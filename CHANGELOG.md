@@ -78,4 +78,6 @@ Each section uses some of these headings, in this order: `Breaking changes`, `Ad
 
 - No changes to the SDK. The README now documents `preselect` as a value for `store`.
 
+## Older releases
+
 Older releases are on [GitHub](https://github.com/gr4vy/gr4vy-android/releases).
